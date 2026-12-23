@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#02050d">
+<title>Merry Christmas · 极光手势圣诞树</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ctext y=%2726%27 font-size=%2726%27%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./css/style.css?v=20261223b">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/lib/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="file-warning" hidden>
+  <div class="fw-card">
+    <h2>请通过本地服务打开</h2>
+    <p>浏览器限制 <code>file://</code> 页面加载 3D 模块与摄像头。<br>请回到项目文件夹，双击 <b>启动圣诞树.bat</b>，页面会自动在浏览器中打开。</p>
+  </div>
+</div>
+
+<div id="stage">
+  <canvas id="scene-canvas" aria-label="极光 3D 手势圣诞树场景"></canvas>
+
+  <div class="top-actions">
+    <button id="btn-replay" class="pill-btn" type="button"><span class="ico">↻</span> Replay</button>
+    <button id="btn-snow" class="pill-btn" type="button"><span class="ico">❄</span> Snow +</button>
+    <button id="btn-source" class="pill-btn" type="button">下载源码</button>
+  </div>
+
+  <section class="hero">
+    <div class="eyebrow">CHRISTMAS, IN YOUR HANDS</div>
+    <h1 class="script-title">Merry Christmas</h1>
+    <div class="sub-line"><span class="zh">圣诞快乐</span><i>·</i><span class="year">2026</span></div>
+    <p class="lead">握拳，星尘聚成一树极光；<br>张开手掌，让回忆散作漫天星云。</p>
+    <div class="hero-actions">
+      <button id="btn-gesture" class="btn-gold" type="button">开启手势</button>
+      <button id="btn-photo" class="btn-ghost" type="button">＋ 放入我的照片</button>
+      <button id="btn-mode" class="btn-ghost" type="button">散开星云</button>
+      <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+    </div>
+    <div class="status-line"><span id="status-dot" class="dot-live"></span><span id="status-text">无需摄像头也可用鼠标体验 · 拖动旋转 · 点击照片放大</span></div>
+    <ul class="gesture-legend">
+      <li><b>握拳</b><span>极光星尘聚合成完整圣诞树</span></li>
+      <li><b>张开手掌</b><span>极光树散作 3D 星云，悬浮照片浮现</span></li>
+      <li><b>移动手掌</b><span>控制整个 3D 场景旋转</span></li>
+      <li><b>前推 / 后拉</b><span>手掌前推放大 · 后拉缩小</span></li>
+      <li><b>捏合手指</b><span>抓取并放大一张照片</span></li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <span class="tagline">MADE OF AURORA &amp; LITTLE MEMORIES</span>
+    <span class="hint">拖动旋转 · 滚轮缩放 · 点击照片放大</span>
+  </footer>
+
+  <aside id="cam-inset" hidden aria-label="摄像头预览">
+    <div class="cam-view">
+      <video id="cam-video" playsinline muted></video>
+      <canvas id="cam-overlay"></canvas>
+    </div>
+    <div class="cam-bar">
+      <span id="cam-status">手势识别中</span>
+      <button id="cam-hide" type="button">隐藏</button>
+      <button id="cam-close" type="button">关闭</button>
+    </div>
+  </aside>
+  <button id="cam-restore" type="button" hidden>显示摄像头</button>
+
+  <div id="gesture-chip" hidden><span class="g-dot"></span><span id="gesture-name">等待手势</span></div>
+  <div id="toast" role="status"></div>
+  <div id="loading">正在点亮极光圣诞树…</div>
+</div>
+
+<script>
+  if (location.protocol === 'file:') {
+    document.getElementById('file-warning').hidden = false;
+    document.getElementById('stage').style.display = 'none';
+  }
+</script>
+<script>
+  // 加载守护：模块报错或长时间停在遮罩上时，把原因显示出来并给出带时间戳的强制刷新链接（绕过浏览器缓存）
+  (function () {
+    var el = document.getElementById('loading');
+    function stamp() { return './?r=' + Date.now(); }
+    function show(msg) {
+      if (!el || el.classList.contains('is-done') || el.style.display === 'none') return;
+      if (el.dataset.guard === 'shown') return;
+      el.dataset.guard = 'shown';
+      el.innerHTML = '<span style="opacity:.85">加载遇到问题：' + String(msg).slice(0, 120) +
+        '</span><br><a href="' + stamp() + '" style="display:inline-block;margin-top:12px;color:#ffd28a;font-size:15px;text-decoration:underline">点此强制刷新重试</a>';
+    }
+    window.addEventListener('error', function (e) {
+      if (!el || el.classList.contains('is-done')) return;
+      var m = (e.message || '') + (e.target && e.target.src ? ' ' + e.target.src : '');
+      show(m || '脚本加载失败');
+    }, true);
+    window.addEventListener('unhandledrejection', function (e) {
+      show((e.reason && (e.reason.message || e.reason)) || '脚本执行异常');
+    });
+    setTimeout(function () {
+      if (!el || el.classList.contains('is-done')) return;
+      show('加载超过 15 秒（可能是旧缓存或网络较慢）');
+    }, 15000);
+  })();
+</script>
+<script type="module" src="./js/aurora-app.js?v=20261223b"></script>
+</body>
+</html>
