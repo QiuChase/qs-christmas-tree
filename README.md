@@ -69,3 +69,7 @@ python assets/app/start_server.py
 
 - 摄像头视频只在本机浏览器内处理，不上传。
 - `vendor/three/lib` 是 three.js 模块目录（部署会跳过名为 `build` 的目录，故不使用 `vendor/three/build`）。
+
+## 许可
+
+MIT License © 2026 QiuChase
