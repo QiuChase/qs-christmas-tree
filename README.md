@@ -49,12 +49,6 @@ python assets/app/start_server.py
 - 调参表与排障：`references/customization.md`
 - 页面主逻辑：`assets/app/js/aurora-app.js`；手势 Worker：`assets/app/js/hand-worker.js`
 
-## 技术栈
-
-- Three.js r187（离线，EffectComposer + UnrealBloomPass + OutputPass）
-- MediaPipe Hand Landmarker（本地 wasm + `hand_landmarker.task`，运行于 Web Worker）
-- 字体：Great Vibes / Cormorant Garamond（本地 woff2）
-
 ## 目录
 
 ```
