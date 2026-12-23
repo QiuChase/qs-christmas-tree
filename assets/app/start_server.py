@@ -64,7 +64,7 @@ def main() -> int:
     httpd = Server(("127.0.0.1", port), handler)
     url = f"http://127.0.0.1:{port}/"
     print(f"READY {url}", flush=True)
-    print("极光手势圣诞树已启动。保持本窗口开启，按 Ctrl+C 可停止。", flush=True)
+    print("QS 极光圣诞树已启动。保持本窗口开启，按 Ctrl+C 可停止。", flush=True)
 
     if not args.no_open:
         def _open():

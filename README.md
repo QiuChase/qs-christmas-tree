@@ -1,4 +1,4 @@
-# 极光手势圣诞树 · Aurora Gesture Christmas Tree
+# QS 极光圣诞树 · Aurora Gesture Christmas Tree
 
 一个用摄像头手势驱动的 3D 极光圣诞树网页。纯前端、零构建、模型与依赖全部离线内置。
 
@@ -41,7 +41,7 @@ python assets/app/start_server.py
 
 ## 作为 WorkBuddy 技能安装
 
-把本仓库整个文件夹放进 `~/.workbuddy/skills/aurora-gesture-christmas/`，重启 WorkBuddy 后说「生成圣诞树」即可自动部署。
+把本仓库整个文件夹放进 `~/.workbuddy/skills/qs-christmas-tree/`，重启 WorkBuddy 后说「生成圣诞树」即可自动部署。
 
 ## 二次定制
 

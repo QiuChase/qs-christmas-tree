@@ -5,7 +5,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 /* ════════════════════════════════════════════════════════════════════
-   Aurora gesture tree — noel.js scene (aurora / snow / particle tree)
+   QS aurora gesture tree — noel.js scene (aurora / snow / particle tree)
    driven by the hand-gesture state machine from app.js
    ════════════════════════════════════════════════════════════════════ */
 

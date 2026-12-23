@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deploy the aurora gesture Christmas tree template to a local folder and start its server.
+"""Deploy the QS aurora gesture Christmas tree template to a local folder and start its server.
 
 Zero third-party dependencies (stdlib only).
 """
@@ -128,8 +128,8 @@ def launch(dest: Path, port: int) -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Deploy aurora gesture Christmas tree locally")
-    ap.add_argument("--dest", default=str(desktop_dir() / "极光手势圣诞树"))
+    ap = argparse.ArgumentParser(description="Deploy QS aurora gesture Christmas tree locally")
+    ap.add_argument("--dest", default=str(desktop_dir() / "QS 极光圣诞树"))
     ap.add_argument("--port", type=int, default=5288)
     ap.add_argument("--page-title", default="")
     ap.add_argument("--headline", default="", help="large script title, e.g. \"Merry Christmas\"")

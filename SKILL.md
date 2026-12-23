@@ -1,19 +1,19 @@
 ---
-name: aurora-gesture-christmas
-description: 部署并二次定制「极光手势圣诞树」本地互动网页（极光/星空/松林/雪地 + 23000 粒子圣诞树、6 条螺旋光带、顶星、烟花、金雨、流星、爱心描线爆散、粒子双手、轨道光环、点阵 MERRY CHRISTMAS、14 张环绕金框照片墙；MediaPipe 手势：握拳聚树、张掌散星云、移掌旋转、前推放大/后拉缩小、捏合抓照片；空闲自转、鼠标拖拽/滚轮）。当用户要求部署或生成极光/抖音同款手势圣诞树网页、定制标题与祝福文案、调整手势灵敏度或动效参数、排查打不开/卡加载/摄像头问题时使用。必须基于本技能自带模板 assets/app 部署，不要从零重写页面。
+name: qs-christmas-tree
+description: 部署并二次定制「QS 极光圣诞树」本地互动网页（极光/星空/松林/雪地 + 23000 粒子圣诞树、6 条螺旋光带、顶星、烟花、金雨、流星、爱心描线爆散、粒子双手、轨道光环、点阵 MERRY CHRISTMAS、14 张环绕金框照片墙；MediaPipe 手势：握拳聚树、张掌散星云、移掌旋转、前推放大/后拉缩小、捏合抓照片；空闲自转、鼠标拖拽/滚轮）。当用户要求部署或生成极光/抖音同款手势圣诞树网页、定制标题与祝福文案、调整手势灵敏度或动效参数、排查打不开/卡加载/摄像头问题时使用。必须基于本技能自带模板 assets/app 部署，不要从零重写页面。
 agent_created: true
 ---
 
-# 极光手势圣诞树 · 部署与定制技能
+# QS 极光圣诞树 · 部署与定制技能
 
-把自研的「极光手势圣诞树」完整工程部署到本地并启动 HTTP 服务，按参数替换首页文案；也可作为二次开发基线，按 `references/customization.md` 调参。
+把自研的「QS 极光圣诞树」完整工程部署到本地并启动 HTTP 服务，按参数替换首页文案；也可作为二次开发基线，按 `references/customization.md` 调参。
 
 ## 核心原则
 
 1. **先部署模板，别从零重写**：页面、依赖、模型都在 `assets/app/`，直接复制后改参数或局部打磨。
 2. **必须走本地 HTTP 服务**：`file://` 下浏览器禁止加载 ES 模块与调用摄像头；用 `scripts/deploy_tree.py` 或 `assets/app/start_server.py` 启动。
 3. **零第三方依赖**：部署脚本只用 Python 3 标准库；three.js r187、MediaPipe wasm、`hand_landmarker.task`、字体全部离线内置在 `assets/app/vendor` 与 `assets/app/fonts`。
-4. **不改原 `shiguang-christmas-tree` 技能**：本技能是独立的新包，不要覆盖别人的技能目录。
+4. **保持独立技能目录**：本技能是独立新包，不要覆盖其他技能目录。
 
 ## 快速部署
 
@@ -25,9 +25,9 @@ python "<skill_dir>/scripts/deploy_tree.py" [参数]
 
 | 参数 | 说明 | 默认 / 示例 |
 | :--- | :--- | :--- |
-| `--dest` | 部署目标文件夹 | 默认桌面 `极光手势圣诞树` |
+| `--dest` | 部署目标文件夹 | 默认桌面 `QS 极光圣诞树` |
 | `--port` | 本地起始端口（被占会自动顺延） | 默认 `5288` |
-| `--page-title` | 浏览器标签页标题 | `Merry Christmas · 极光手势圣诞树` |
+| `--page-title` | 浏览器标签页标题 | `Merry Christmas · QS 极光圣诞树` |
 | `--headline` | 左侧手写体大标题 | `Merry Christmas` |
 | `--subtitle` | 左侧说明文案，`\n` 换行 | `握拳，星尘聚成一树极光；\n张开手掌，让回忆散作漫天星云。` |
 | `--eyebrow` | 标题上方英文小标签 | `CHRISTMAS, IN YOUR HANDS` |
